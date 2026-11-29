@@ -1,0 +1,46 @@
+# =====================================================================
+#  ZeusLogin - modulo Paper (backend)
+#  Este modulo nao guarda conta nenhuma e nao tem comando. Ele so tranca
+#  o jogador ate o proxy Velocity mandar liberar.
+# =====================================================================
+
+# TEM QUE SER EXATAMENTE IGUAL ao security.backend-secret do modulo Velocity.
+# Mensagens de liberacao com segredo diferente sao descartadas.
+backend-secret: "TROQUE-ESSE-VALOR-POR-ALGO-ALEATORIO"
+
+# Ao ativar/recarregar o plugin, tranca quem ja esta online.
+# true e o seguro. O preco: depois de um reload com o servidor cheio,
+# os jogadores precisam reconectar (o proxy nao reenvia o estado sozinho).
+lock-players-on-enable: true
+
+# Intervalo minimo entre dois avisos na action bar do mesmo jogador (ms).
+warn-interval-millis: 2500
+
+restrictions:
+  # Congela a posicao. Olhar em volta continua liberado de proposito.
+  movement: true
+  # Clique em bloco/entidade, quebrar e colocar bloco.
+  interaction: true
+  # Chat (ja bloqueado no proxy; aqui e rede de seguranca).
+  chat: true
+  # Comandos (idem).
+  commands: true
+  # Levar e causar dano, e perder fome.
+  damage: true
+  # Inventario: abrir, clicar, dropar, trocar de mao, pegar item do chao.
+  inventory: true
+  # Deixa o jogador invulneravel enquanto trancado. O valor anterior e
+  # restaurado ao liberar (nao atropela god mode de outro plugin).
+  invulnerable: true
+
+# Aviso mostrado na action bar quando o jogador tenta fazer algo bloqueado.
+# Formato MiniMessage. Nao use < > como texto de exemplo (vira tag).
+message-blocked: "<red>Voce precisa se autenticar antes de fazer isso."
+
+font:
+  # Fonte customizada. Exige o resource pack da pasta /resourcepack aplicado.
+  enabled: true
+  key: "zeuslogin:versalete"
+
+# Rastro do handshake proxy->backend no console. Ligue se alguem ficar travado apos logar.
+debug: false

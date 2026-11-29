@@ -1,0 +1,11 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "zeuslogin:mobiv__.otf",
+      "shift": [0, 0],
+      "size": 11.0,
+      "oversample": 8.0
+    }
+  ]
+}

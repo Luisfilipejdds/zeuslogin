@@ -1,0 +1,150 @@
+# =====================================================================
+#  ZeusLogin - modulo Velocity (proxy)
+#  Este e o lado que MANDA: decide quem e original, guarda as senhas e
+#  autoriza o backend. O modulo do Paper so obedece.
+#
+#  PRE-REQUISITOS no velocity.toml:
+#    online-mode = false
+#    player-info-forwarding-mode = "modern"
+#  E no Paper (config/paper-global.yml):
+#    proxies.velocity.enabled: true  +  o mesmo secret
+#  Sem isso, ou os jogadores piratas nao entram, ou qualquer um conecta
+#  direto no Paper pulando o proxy inteiro.
+# =====================================================================
+
+storage:
+  # SQLITE (arquivo local, zero configuracao) ou MYSQL (rede / varios proxies)
+  type: SQLITE
+
+  sqlite:
+    file: "accounts.db"
+
+  mysql:
+    host: localhost
+    port: 3306
+    database: zeuslogin
+    username: root
+    password: ""
+    pool-size: 8
+    properties: "useSSL=false&characterEncoding=utf8&serverTimezone=UTC"
+
+security:
+  # TROQUE ISSO. Tem que ser IGUAL ao backend-secret do modulo Paper.
+  # E o que impede um cliente modificado de mandar "estou logado" pro backend.
+  backend-secret: "TROQUE-ESSE-VALOR-POR-ALGO-ALEATORIO"
+
+  # Custo do BCrypt. 12 e o equilibrio recomendado (~200-400ms por hash).
+  # Subir custo encarece ataque de forca bruta, mas tambem gasta CPU do proxy.
+  bcrypt-cost: 12
+
+  # Threads dedicadas a verificar/gerar senha (BCrypt), separadas das do banco.
+  # 0 = automatico (metade dos nucleos da maquina, minimo 2).
+  # Com a fila cheia o jogador recebe "servidor ocupado, tente de novo" na hora,
+  # em vez de esperar. Suba so se o console reclamar disso em horario de pico.
+  hash-threads: 0
+
+  password:
+    min-length: 6
+    max-length: 64
+    block-password-equals-name: true
+    blacklist:
+      - "123456"
+      - "senha"
+      - "password"
+      - "minecraft"
+
+  # Segundos para digitar /registre ou /login antes de levar kick. 0 desliga.
+  login-timeout-seconds: 60
+
+  # Senhas erradas ate bloquear, e por quantos minutos fica bloqueado.
+  #
+  # Sao dois bloqueios independentes:
+  #  - da CONTA (max-login-attempts erros): o jogador ainda CONECTA, mas nao
+  #    consegue tentar /login ate o tempo passar. Nao fecha a porta de proposito:
+  #    senao qualquer um travaria o nick de outra pessoa errando a senha dela.
+  #  - do IP (max-login-attempts x ip-lockout-multiplier erros): esse sim recusa
+  #    a conexao. Pega quem fica trocando de nick para escapar do primeiro.
+  #    Atras de CGNAT (internet movel) ou lan house varias pessoas dividem o
+  #    mesmo IP - se isso trancar gente inocente, suba o multiplicador.
+  max-login-attempts: 3
+  ip-lockout-multiplier: 3
+  lockout-minutes: 5
+
+premium:
+  # Liga a deteccao de contas originais. Desligado, TODO mundo vira pirata.
+  enabled: true
+
+  # Conta original entra sem digitar nada.
+  auto-login: true
+
+  # Impede que um pirata registre/use o nick de uma conta original.
+  # Nick desconhecido e consultado na Mojang uma unica vez; depois disso o
+  # banco vira a autoridade e a Mojang nao e mais chamada para aquele nick.
+  protect-premium-names: true
+
+  # O que fazer quando a Mojang esta fora do ar / limitou por rate limit e o
+  # nick e desconhecido:
+  #   DENY             -> nao deixa entrar (seguro; recomendado)
+  #   ALLOW_AS_CRACKED -> deixa entrar como pirata (comodo, mas abre a janela
+  #                       pra alguem registrar o nick de um original)
+  on-mojang-unavailable: DENY
+
+  # Teto PROPRIO de consultas a Mojang por minuto. 0 = sem teto.
+  # Cada nick desconhecido custa uma consulta. Um flood de bots com nicks
+  # aleatorios estouraria o limite da Mojang, e ela bloquearia o servidor por
+  # minutos - com DENY ali em cima, ninguem novo entraria nesse tempo.
+  # Com o teto, passando dele o nick conta como "Mojang indisponivel" so ate
+  # o minuto virar, e o limite da Mojang fica intacto.
+  max-mojang-requests-per-minute: 120
+
+  cache:
+    positive-minutes: 360
+    # Quanto tempo "esse nick NAO e original" fica guardado. Mais alto = menos
+    # consultas durante flood; o custo e quem comprar o jogo agora ser tratado
+    # como pirata por ate esse tempo.
+    negative-minutes: 60
+
+
+# =====================================================================
+#  Minecraft Bedrock (Geyser + Floodgate)
+# =====================================================================
+# Jogador de Bedrock nao e original nem pirata: ele nao tem conta na Mojang,
+# e quem provou a identidade dele foi o Xbox Live la no Geyser, antes da
+# conexao chegar aqui. Com isto ligado ele entra direto, sem senha, e nunca
+# passa pela checagem da Mojang.
+#
+# So ligue depois que o Geyser e o Floodgate estiverem instalados. Ligado sem
+# eles, o prefixo abaixo viraria um atalho para pular a protecao de nick
+# original: bastaria alguem entrar com "." na frente do nome.
+bedrock:
+  enabled: false
+
+  # TEM que ser igual ao username-prefix do config do Floodgate.
+  # E ele que mantem nick de Bedrock e de Java em espacos separados: ".Fulano"
+  # e "Fulano" sao contas diferentes, entao um nao toma o nick do outro.
+  username-prefix: "."
+
+  # Entrar sem pedir senha. Deixe true: conta de Bedrock nao tem senha guardada,
+  # entao com isto em false o jogador cairia numa tela de /login impossivel de
+  # passar e ainda levaria bloqueio por tentativas.
+  auto-login: true
+antibot:
+  # Quantas contas podem ser REGISTRADAS a partir do mesmo IP. 0 = sem limite.
+  max-accounts-per-ip: 3
+
+  # Conexoes por minuto do mesmo IP antes de recusar. 0 = sem limite.
+  max-joins-per-ip-per-minute: 6
+
+messages:
+  # Intervalo do lembrete na action bar de quem ainda nao logou. 0 desliga.
+  reminder-interval-seconds: 10
+
+font:
+  # Fonte customizada aplicada em todo texto que o jogador ve.
+  # SO funcione com o resource pack da pasta /resourcepack aplicado no servidor.
+  # Se os jogadores nao usam o pack, deixe false - senao o texto pode sair torto.
+  enabled: true
+  key: "zeuslogin:versalete"
+
+# Rastro do handshake proxy->backend no console. Ligue se alguem ficar travado apos logar.
+debug: false

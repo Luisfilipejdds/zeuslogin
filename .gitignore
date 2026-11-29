@@ -1,0 +1,23 @@
+# build
+target/
+dependency-reduced-pom.xml
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# nunca versionar dados de servidor (contas, segredos, logs)
+*.db
+*.db-shm
+*.db-wal
+forwarding.secret
+logs/

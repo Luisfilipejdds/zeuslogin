@@ -1,0 +1,103 @@
+# =====================================================================
+#  Textos do ZeusLogin. Formato MiniMessage:
+#    <red> <gray> <bold> <gradient:#aaa:#fff> <#ff00aa>
+#  Placeholders reais tambem vem entre < >, ex: <minutes>, <player>.
+#
+#  CUIDADO: nao escreva <senha> ou <nick> como texto de exemplo - o
+#  MiniMessage trata < > como tag. Use colchetes: [senha], [nick].
+#
+#  "\n" (dentro de aspas duplas) quebra linha.
+#  Toda mensagem daqui recebe automaticamente a fonte customizada
+#  configurada em config.yml (font.key).
+# =====================================================================
+
+register:
+  prompt: "\n<gradient:#ffd200:#f7971e><bold>BEM-VINDO</bold></gradient>\n<white>Sua conta ainda nao existe aqui.\n<gray>Digite <yellow>/registre [senha] [senha]</yellow> para criar.\n<dark_gray>Nunca use a mesma senha de outros lugares.\n"
+  reminder: "<yellow>/registre [senha] [senha]</yellow> <gray>para criar sua conta"
+  usage: "<red>Uso correto: <yellow>/registre [senha] [repetir a senha]"
+  mismatch: "<red>As duas senhas nao sao iguais. Tente de novo."
+  success: "<green>Conta criada e login feito! Bom jogo."
+  already-registered: "<red>Esse nick ja tem conta. Use <yellow>/login [senha]</yellow>."
+  already-authenticated: "<red>Voce ja esta autenticado."
+  ip-limit: "<red>Limite de <max> contas por IP atingido neste servidor."
+  premium-check-unavailable: "<red>Nao consegui confirmar com a Mojang se esse nick e livre.\n<gray>Por seguranca o registro fica bloqueado ate a checagem voltar. Tente em instantes."
+
+login:
+  prompt: "\n<gradient:#ffd200:#f7971e><bold>LOGIN</bold></gradient>\n<white>Sua conta esta registrada.\n<gray>Digite <yellow>/login [senha]</yellow> para entrar.\n"
+  reminder: "<yellow>/login [senha]</yellow> <gray>para entrar"
+  usage: "<red>Uso correto: <yellow>/login [senha]"
+  success: "<green>Login efetuado. Bom jogo!"
+  wrong-password: "<red>Senha incorreta. <gray>Tentativas restantes: <yellow><remaining></yellow>"
+  not-registered: "<red>Esse nick ainda nao tem conta. Use <yellow>/registre [senha] [senha]</yellow>."
+  already-authenticated: "<red>Voce ja esta autenticado."
+  forced: "<green>Um administrador autenticou voce."
+  locked: "<red>Esta conta esta bloqueada por senhas erradas.\n<gray>Tente de novo em <yellow><minutes> minuto(s)</yellow>.\n<dark_gray>Se nao foi voce, alguem tentou entrar com o seu nick - avise a equipe."
+  in-progress: "<gray>Ainda verificando a senha anterior, aguarde..."
+
+premium:
+  auto-login: "<green>Conta original verificada. <gray>Login automatico feito - voce nunca precisa de senha aqui."
+
+title:
+  register: "<gradient:#ffd200:#f7971e><bold>REGISTRE-SE</bold></gradient>"
+  login: "<gradient:#ffd200:#f7971e><bold>FACA LOGIN</bold></gradient>"
+
+subtitle:
+  register: "<white>/registre [senha] [senha]"
+  login: "<white>/login [senha]"
+
+blocked:
+  command: "<red>Voce precisa se autenticar antes de usar comandos."
+  chat: "<red>Voce precisa se autenticar antes de falar no chat."
+  action: "<red>Autentique-se primeiro."
+  server-switch: "<red>Voce precisa se autenticar antes de trocar de servidor."
+
+password:
+  too-short: "<red>A senha precisa ter pelo menos <min> caracteres."
+  too-long: "<red>A senha pode ter no maximo <max> caracteres."
+  equals-name: "<red>A senha nao pode ser igual ao seu nick."
+  blacklisted: "<red>Essa senha e obvia demais. Escolha outra."
+  premium-has-none: "<red>Sua conta e original e nao usa senha."
+  change-usage: "<red>Uso correto: <yellow>/mudarsenha [senha atual] [senha nova]"
+  wrong-current: "<red>Senha atual incorreta."
+  changed: "<green>Senha alterada com sucesso."
+  change-locked: "<red>Tentativas demais. Espere <minutes> minuto(s) para trocar a senha."
+
+kick:
+  not-ready: "<red>O servidor de autenticacao ainda esta iniciando.\n<gray>Tente de novo em alguns segundos."
+  invalid-name: "<red>Nick invalido.\n<gray>Use de 3 a 16 caracteres, apenas letras, numeros e _"
+  too-many-connections: "<red>Conexoes demais do seu IP.\n<gray>Aguarde um minuto e tente de novo."
+  locked-out: "<red><bold>ACESSO BLOQUEADO</bold>\n\n<white>Voce errou a senha <attempts> vezes.\n<gray>Tente novamente em <yellow><minutes> minuto(s)</yellow>."
+  locked-out-ip: "<red><bold>ACESSO BLOQUEADO</bold>\n\n<white>Muitas senhas erradas a partir da sua conexao.\n<gray>Tente novamente em <yellow><minutes> minuto(s)</yellow>."
+  database-error: "<red>Erro no banco de dados de contas.\n<gray>Avise a equipe do servidor."
+  mojang-unavailable: "<red>Nao foi possivel verificar seu nick com a Mojang agora.\n<gray>Isso e temporario - tente de novo em instantes."
+  premium-name-protected: "<red><bold>NICK PROTEGIDO</bold>\n\n<white>Esse nick pertence a uma conta ORIGINAL do Minecraft.\n<gray>Por seguranca, so o dono da conta original pode entrar com ele.\n\n<gray>Se a conta e sua, entre pelo launcher oficial.\n<gray>Se nao e, escolha outro nick."
+  premium-uuid-mismatch: "<red><bold>CONTA NAO CONFERE</bold>\n\n<white>Esse nick ja tem uma conta original registrada aqui, mas ela pertence\n<white>a uma conta Mojang DIFERENTE da sua.\n\n<gray>Isso costuma acontecer quando um nick e liberado e outra pessoa o pega.\n<gray>Os dados da conta antiga nao sao entregues automaticamente.\n\n<gray>Fale com a equipe do servidor."
+  timeout: "<red>Voce demorou demais para se autenticar.\n<gray>Voce tinha <seconds> segundos."
+  account-removed: "<red>Sua conta foi removida por um administrador."
+  account-changed: "<yellow>Sua conta foi alterada por um administrador.\n<gray>Entre novamente."
+
+error:
+  players-only: "<red>Esse comando so pode ser usado por jogadores."
+  no-session: "<red>Sessao nao encontrada. Reconecte ao servidor."
+  database: "<red>Erro ao falar com o banco de dados. Avise a equipe."
+  unexpected: "<red>Erro inesperado."
+  busy: "<red>O servidor esta ocupado verificando senhas.\n<gray>Tente de novo em alguns segundos."
+
+admin:
+  usage: "<gray>Comandos: <yellow>/zeuslogin reload | info | unregister | resetpassword | forcelogin | premium | cracked | alts"
+  usage-detail: "<gray>Uso: <yellow><usage>"
+  reloaded: "<green>Configuracao recarregada."
+  reload-failed: "<red>Falha ao recarregar. Veja o console."
+  not-found: "<red>Conta nao encontrada: <yellow><player>"
+  not-premium: "<red>A Mojang nao reconhece <yellow><player></yellow> como conta original."
+  player-offline: "<red><player> nao esta online."
+  already-authenticated: "<red><player> ja esta autenticado."
+  info: "<gray>--- <yellow><player></yellow> ---\n<gray>Tipo: <white><type>\n<gray>UUID: <white><uuid>\n<gray>Registro: <white><registered>\n<gray>Ultimo login: <white><lastlogin>\n<gray>Ultimo IP: <white><ip>"
+  unregistered: "<green>Conta de <yellow><player></yellow> removida."
+  password-reset: "<green>Senha de <yellow><player></yellow> redefinida."
+  weak-password: "<red>A senha nova nao cumpre a regra (minimo <min> caracteres)."
+  premium-has-no-password: "<red><player> e conta original - nao existe senha para redefinir."
+  force-login-done: "<green><player> foi autenticado manualmente."
+  converted-premium: "<green><player> agora e conta ORIGINAL (sem senha)."
+  converted-cracked: "<green><player> agora e conta PIRATA com a senha informada."
+  alts: "<gray>Contas no mesmo IP de <yellow><player></yellow> (<count>):\n<white><names>"

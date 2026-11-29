@@ -1,0 +1,9 @@
+{
+  "id": "zeuslogin",
+  "name": "ZeusLogin",
+  "version": "${project.version}",
+  "description": "Login e registro com auto-login para contas originais e protecao de nick premium",
+  "authors": ["ZeusLogin contributors"],
+  "dependencies": [],
+  "main": "dev.zeuslogin.velocity.ZeusLoginVelocity"
+}

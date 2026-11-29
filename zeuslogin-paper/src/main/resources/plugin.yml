@@ -1,0 +1,8 @@
+name: ZeusLogin
+version: ${project.version}
+main: dev.zeuslogin.paper.ZeusLoginPaper
+api-version: '1.21'
+authors: [ZeusLogin contributors]
+description: Modulo backend do ZeusLogin - trava o jogador ate o proxy confirmar a autenticacao
+# Sem comandos: /login, /registre e /zeuslogin ficam TODOS no proxy Velocity,
+# assim a senha digitada nunca chega neste servidor nem no log dele.

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>dev.zeuslogin</groupId>
+    <artifactId>zeuslogin-parent</artifactId>
+    <version>1.0.0</version>
+  </parent>
+
+  <artifactId>zeuslogin-paper</artifactId>
+  <name>ZeusLogin Paper</name>
+  <description>Modulo backend: trava movimento/interacao/chat ate o proxy confirmar autenticacao</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.papermc.paper</groupId>
+      <artifactId>paper-api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>dev.zeuslogin</groupId>
+      <artifactId>zeuslogin-common</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <!--
+      O Paper ja vem com o log4j-core: provided, so para compilar o filtro que esconde
+      senha do console/log (CommandLogFilter). Versao do cache local; a API de filtro e
+      estavel em toda a linha 2.x.
+    -->
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-core</artifactId>
+      <version>2.24.1</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>ZeusLogin-Paper-${project.version}</finalName>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+        <includes>
+          <include>plugin.yml</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>false</filtering>
+        <excludes>
+          <exclude>plugin.yml</exclude>
+        </excludes>
+      </resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals><goal>shade</goal></goals>
+            <configuration>
+              <artifactSet>
+                <!-- so o common entra; nada de Hikari/JDBC no backend -->
+                <includes>
+                  <include>dev.zeuslogin:zeuslogin-common</include>
+                </includes>
+              </artifactSet>
+              <filters>
+                <filter>
+                  <!--
+                    E do common, o backend so usa o protocolo. Levar storage/premium junto
+                    empacotaria classes que referenciam Hikari e JDBC - libs que nao
+                    existem neste jar. Nao explodiria (ninguem as carrega), mas nao ha
+                    motivo pra deixar arma carregada no jar.
+                  -->
+                  <artifact>dev.zeuslogin:zeuslogin-common</artifact>
+                  <includes>
+                    <include>dev/zeuslogin/common/protocol/**</include>
+                    <include>dev/zeuslogin/common/security/**</include>
+                  </includes>
+                </filter>
+              </filters>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
