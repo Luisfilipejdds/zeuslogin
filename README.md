@@ -361,3 +361,13 @@ zeuslogin/
 ├─ zeuslogin-paper/     carcereiro: trava movimento/interação/chat/comando
 └─ resourcepack/        fonte customizada (falta colocar o .otf)
 ```
+
+---
+
+## Licença
+
+[MIT](LICENSE). Pode usar, modificar e redistribuir, inclusive em servidor comercial,
+desde que mantenha o aviso de copyright e a licença.
+
+A licença cobre o código deste repositório. A fonte usada pelo `resourcepack/` **não**
+está inclusa e tem licença própria — ver `resourcepack/LEIA-ME.md`.

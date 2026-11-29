@@ -11,6 +11,14 @@
   <name>ZeusLogin</name>
   <description>Sistema de autenticacao (login/registro) com auto-login premium para redes Velocity + Paper</description>
 
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://opensource.org/licenses/MIT</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
   <modules>
     <module>zeuslogin-common</module>
     <module>zeuslogin-velocity</module>
